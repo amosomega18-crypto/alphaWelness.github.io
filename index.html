@@ -336,6 +336,11 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:52px 48
   border:1px solid rgba(200,169,90,0.20);
   position:relative;z-index:1;
 }
+.welcome-audio{position:relative;z-index:3;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;}
+.welcome-audio button{background:var(--gold);color:var(--black);border:1px solid var(--gold);font:500 15px 'Jost',sans-serif;min-height:48px;padding:10px;cursor:pointer;}
+.welcome-audio button:hover,.welcome-audio button[aria-pressed="true"]{background:var(--gold-light);}
+.welcome-audio button:focus-visible{outline:2px solid var(--white);outline-offset:2px;}
+.welcome-audio p{grid-column:1/-1;font-size:12px;color:var(--muted);text-align:center;}
 .services-photo-tagline{
   position:absolute;bottom:0;left:0;right:0;
   background:linear-gradient(transparent,rgba(0,0,0,0.92));
@@ -495,6 +500,11 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:52px 48
   <div class="services-grid">
     <div class="services-photo-wrap reveal">
       <img src="images/alpha-wellness.jpg" alt="Alpha Amos &mdash; Total Wellness Coach &mdash; Fitness, Yoga, Pilates, Breathwork, Massage" class="services-photo">
+      <div class="welcome-audio">
+        <button type="button" data-audio="audio/welcome-en.mp3" aria-pressed="false" aria-label="Play welcome message in English"><span aria-hidden="true">&#9654;</span> Welcome</button>
+        <button type="button" lang="fr" data-audio="audio/welcome-fr.mp3" aria-pressed="false" aria-label="&Eacute;couter le message de bienvenue en fran&ccedil;ais"><span aria-hidden="true">&#9654;</span> Bienvenue</button>
+        <p>AI voice &middot; Voix IA</p>
+      </div>
     </div>
     <div class="services-list">
 
@@ -855,7 +865,7 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:52px 48
     </div>
     <div class="about-text reveal">
       <p>I&rsquo;m <strong>Alpha (Omega) Amos</strong> &mdash; a bilingual fitness and wellness coach based in France with over 8 years of experience working across luxury 5-star resorts, premium spa facilities, and high-end urban fitness clubs in Europe and internationally.</p>
-      <p>My career has taken me from the <strong>LUX Grand Baie resort in Mauritius</strong> &mdash; where I ranked #1 in personal training sales for six consecutive months &mdash; to <strong>Fitness First and Gym Nation in Dubai</strong>, and back to France where I now coach clients online across the country and internationally.</p>
+      <p>My career has taken me from the <strong>LUX Grand Baie resort in Mauritius</strong> &mdash; where I ranked #1 in personal training sales for twelve consecutive months &mdash; to <strong>Fitness First and Gym Nation in Dubai</strong>, and back to France where I now coach clients online across the country and internationally.</p>
       <p>My approach is holistic. I don&rsquo;t just write training plans &mdash; I build complete wellness systems combining <strong>fitness, yoga, pilates, breathwork, nutrition, and massage therapy</strong>. One coach. Comprehensive care. The recovery rituals and integrated wellness practices that most coaches never teach but every serious client needs.</p>
       <p>I coach in both <strong>English and French</strong>. Whether you&rsquo;ve just arrived in France as an expat, or you&rsquo;ve been here for years and simply want a coach who communicates clearly and treats you as a whole person &mdash; I&rsquo;m the coach you&rsquo;ve been searching for.</p>
       <div class="certs-grid">
@@ -874,7 +884,7 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:52px 48
       </div>
       <div class="about-num-card">
         <div class="about-big-num">#1</div>
-        <div class="about-num-label">Personal training sales ranking across 6 consecutive months at LUX Grand Baie, Mauritius</div>
+        <div class="about-num-label">Personal training sales ranking across 12 consecutive months at LUX Grand Baie, Mauritius</div>
       </div>
       <div class="about-num-card">
         <div class="about-big-num">3</div>
@@ -1055,6 +1065,18 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:52px 48
 </footer>
 
 <script>
+(function(){
+  var a=new Audio(),on=null;a.preload="none";
+  function off(){if(on){on.setAttribute("aria-pressed","false");on.firstElementChild.textContent="\u25B6";on=null;}}
+  a.addEventListener("ended",off);a.addEventListener("error",off);
+  document.querySelectorAll("[data-audio]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var same=on===b;a.pause();off();if(same)return;
+      a.src=b.dataset.audio;on=b;b.setAttribute("aria-pressed","true");b.firstElementChild.textContent="\u275A\u275A";
+      a.play().catch(function(){if(on===b&&a.paused)off();});
+    });
+  });
+})();
 function toggleMenu(){
   var links=document.querySelector('.nav-links');
   var open=links.style.display==='flex';
