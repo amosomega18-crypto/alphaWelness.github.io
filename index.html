@@ -223,6 +223,16 @@ section{padding:96px 48px;position:relative;}
 .booking-sub{font-size:15px;color:var(--muted);max-width:500px;margin:0 auto 48px;line-height:1.8;}
 
 /* ─── FAQ ───────────────────────────────────────────── */
+.forms{background:var(--dark);}
+.forms-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;max-width:900px;margin:40px auto 0;}
+.form-card{background:var(--surface);border:1px solid rgba(214,183,104,.25);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;}
+.form-card img{width:100%;height:220px;object-fit:cover;object-position:top;display:block;border-bottom:1px solid rgba(214,183,104,.25);}
+.form-card .fc-body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1;}
+.form-card h3{font-family:'Playfair Display',serif;font-weight:400;font-size:21px;color:var(--white);}
+.form-card .fc-fr{font-style:italic;color:var(--gold-light);font-size:14px;margin-top:-6px;}
+.form-card p{color:var(--muted);font-size:14px;line-height:1.6;flex:1;}
+.form-card a.btn-primary{align-self:flex-start;}
+.forms-note{text-align:center;color:var(--muted);font-size:13px;margin-top:28px;}
 .faq{background:var(--black);}
 .faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin-top:52px;}
 .faq-item{background:var(--black);padding:32px 28px;transition:background 0.2s;}
@@ -968,6 +978,33 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:52px 48
   </div>
 </section>
 
+<!-- ─── CLIENT FORMS ──────────────────────────────────── -->
+<section class="forms" id="forms">
+  <p class="section-eyebrow reveal" style="text-align:center">Client forms &middot; Documents clients</p>
+  <h2 class="section-title reveal" style="text-align:center">Before your first session, <em>prepare with me</em></h2>
+  <div class="forms-grid">
+    <div class="form-card reveal">
+      <img src="images/form-health.jpg" alt="AlphaWellness health questionnaire" loading="lazy">
+      <div class="fc-body">
+        <h3>Health Questionnaire</h3>
+        <div class="fc-fr">Questionnaire de sant&eacute;</div>
+        <p>Eleven short safety questions to complete before we start, so your training is safe from day one. English &amp; Fran&ccedil;ais.</p>
+        <a class="btn-primary" href="forms/AlphaWellness_Health_Questionnaire.pdf" download>Download PDF</a>
+      </div>
+    </div>
+    <div class="form-card reveal reveal-delay-1">
+      <img src="images/form-assessment.jpg" alt="AlphaWellness screening and assessment document" loading="lazy">
+      <div class="fc-body">
+        <h3>Screening &amp; Assessment</h3>
+        <div class="fc-fr">Bilan de forme &amp; bien-&ecirc;tre</div>
+        <p>The full assessment we complete together: goals, posture, movement, mobility and fitness tests, then your personal plan. English &amp; Fran&ccedil;ais.</p>
+        <a class="btn-primary" href="forms/AlphaWellness_Screening_Assessment.pdf" download>Download PDF</a>
+      </div>
+    </div>
+  </div>
+  <p class="forms-note reveal">Fill in the health questionnaire and bring it, or send it to me before your first session. Your answers stay confidential.</p>
+</section>
+
 <!-- ─── FAQ ───────────────────────────────────────────── -->
 <section class="faq" id="faq">
   <p class="section-eyebrow reveal">Questions Fr&eacute;quentes</p>
@@ -1065,6 +1102,7 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:52px 48
     <a href="#reviews">Reviews</a>
     <a href="#booking">Book a call</a>
     <a href="#faq">FAQ</a>
+    <a href="#forms">Client forms</a>
   </div>
   <div class="footer-col">
     <a href="https://invite.everfit.io/6FS4A74HUD" target="_blank" rel="noopener">Everfit coaching app</a>
